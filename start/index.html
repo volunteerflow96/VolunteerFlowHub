@@ -98,6 +98,7 @@
     .qrBox .qr { padding: 10px; border-radius: 18px; background: #fff; box-shadow: var(--lift-2); }
     .qrBox .qr:empty { display: none; }
     .qrBox p { max-width: 34ch; text-align: left; color: var(--ink-2); }
+    @media (max-width: 520px) { .topbar .barBtn { display: none; } }
     @media print {
       .topbar, .rail, .demoBar, .noPrint { display: none !important; }
       .layout { display: block; padding: 0; }
@@ -131,7 +132,7 @@
       multi: false, single: '', days: [], maker: 'weekly',
       slots: [{ start: '09:00', end: '12:00', label: '', capacity: '' }, { start: '12:00', end: '15:00', label: '', capacity: '' }],
       phone: false, questions: [],
-      autoConfirm: false, capOn: false, cap: '4', stationAdd: true,
+      autoConfirm: false, capOn: false, cap: '4', stationAdd: true, stationPeople: true,
       contactName: '', contactEmail: '', tz: TZ, agree: false
     };
     try { const saved = JSON.parse(sessionStorage.getItem('vf_wizard') || 'null'); if (saved && saved.ev) Object.assign(S, saved, { step: Math.min(saved.step || 0, 5) }); } catch (e) { /* fresh */ }
@@ -362,7 +363,9 @@
           S.capOn ? el('div', { class: 'capRow', style: 'margin-top:10px' }, el('input', { class: 'field', id: 'cap', type: 'number', min: '0.5', max: '24', step: '0.25', value: S.cap, 'aria-label': 'Hours cap', oninput: function () { S.cap = this.value; persist(); } }), el('span', { class: 'muted', text: 'hours per shift' })) : null),
         el('div', {}, el('span', { class: 'label', text: 'Returning volunteers' }),
           el('label', { class: 'check' }, el('input', { type: 'checkbox', checked: S.stationAdd, onchange: function () { S.stationAdd = this.checked; persist(); } }),
-            el('span', {}, 'Let the check-in desk add today for someone who signed up for other days', el('small', { text: 'Their earlier days and hours stay exactly as they are.' }))))));
+            el('span', {}, 'Let the check-in desk add today for someone who signed up for other days', el('small', { text: 'Their earlier days and hours stay exactly as they are.' }))),
+          el('label', { class: 'check', style: 'margin-top:10px' }, el('input', { type: 'checkbox', checked: S.stationPeople !== false, onchange: function () { S.stationPeople = this.checked; persist(); } }),
+            el('span', {}, 'Let the check-in desk add walk-in volunteers', el('small', { text: 'For people who never signed up. They get a code and are checked in for today.' }))))));
     }
     function checkRules() { if (S.capOn) { const n = parseFloat(S.cap); if (!(n > 0 && n <= 24)) return 'Enter an hours cap between 0.5 and 24.'; } return ''; }
 
@@ -413,7 +416,7 @@
         days: finalDays(), tz: S.tz, contactName: S.contactName, contactEmail: S.contactEmail,
         slots: S.slots.map(function (s) { return { label: slotName(s), start: s.start, end: s.end, capacity: s.capacity ? parseInt(s.capacity, 10) : null }; }),
         questions: S.questions.filter(function (q) { return q.label.trim(); }),
-        settings: { autoConfirm: S.autoConfirm, hoursLimit: S.capOn ? parseFloat(S.cap) : null, stationAddShift: S.stationAdd, collectPhone: S.phone }
+        settings: { autoConfirm: S.autoConfirm, hoursLimit: S.capOn ? parseFloat(S.cap) : null, stationAddShift: S.stationAdd, stationAddPeople: S.stationPeople !== false, collectPhone: S.phone }
       };
       const r = await VF.api('createEvent', { event: payload, siteUrl: location.origin, website: ($('website') || {}).value || '' }, 45000);
       VF.setLoading(btn, false);

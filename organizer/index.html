@@ -577,6 +577,7 @@
           tog('signupOpen', 'Sign-ups are open', 'Turn off to stop new sign-ups. Existing volunteers can still check in.'),
           tog('autoConfirm', 'Confirm sign-ups automatically', 'Codes are emailed right away instead of waiting for you.'),
           tog('stationAddShift', 'Desk can add today for returning volunteers', 'Their earlier days and hours are never changed.'),
+          tog('stationAddPeople', 'Desk can add walk-in volunteers', 'For people who never signed up. They get a code and are checked in for today.'),
           tog('collectPhone', 'Ask for a phone number', 'Shown as optional on the sign-up page.'),
           el('div', {}, el('span', { class: 'label', text: 'Hours cap per shift' }), cap)),
         el('div', { class: 'setSec' }, el('h3', { text: 'Days' }), dayBox, el('div', { style: 'display:flex;gap:8px;margin-top:10px;flex-wrap:wrap' }, newDay,

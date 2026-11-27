@@ -14,7 +14,7 @@
   const round2 = (n) => Math.round(n * 100) / 100;
   const label = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
   const STALE = 'This list is out of date. Refresh and try again.';
-  const DEF = { autoConfirm: false, hoursLimit: null, signupOpen: true, stationAddShift: true, collectPhone: false };
+  const DEF = { autoConfirm: false, hoursLimit: null, signupOpen: true, stationAddShift: true, stationAddPeople: true, collectPhone: false };
 
   function seed() {
     const Y = dayOff(-1), T = dayOff(0), M = dayOff(1);
@@ -128,7 +128,21 @@
   const byCode = (ev, c) => evPeople(ev).find(p => p.code && p.code.toUpperCase() === String(c || '').trim().toUpperCase());
 
   function station(ev, a, b) {
-    if (a === 'auth') return { ok: true, event: { id: ev.id, name: ev.name, org: ev.org, tz: ev.tz } };
+    if (a === 'auth') { const t = today(ev); return { ok: true, event: { id: ev.id, name: ev.name, org: ev.org, tz: ev.tz }, today: t, todayLabel: label(t), todayIsEventDay: ev.days.includes(t), canAddPeople: ev.settings.stationAddPeople !== false && ev.days.includes(t), slots: ev.slots.map(s => ({ id: s.id, label: s.label })) }; }
+    if (a === 'addVolunteer') {
+      if (ev.settings.stationAddPeople === false) return { ok: false, message: 'Adding volunteers at the station is turned off for this event.' };
+      const t = today(ev); if (!ev.days.includes(t)) return { ok: false, message: "Today isn't one of this event's days." };
+      const v = b.volunteer || {};
+      if (!String(v.name || '').trim()) return { ok: false, field: 'name', message: 'Add their name.' };
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v.email || '').trim())) return { ok: false, field: 'email', message: 'Add a valid email. Their code and hours are sent there.' };
+      const slot = ev.slots.find(s => s.id === b.slot); if (!slot) return { ok: false, field: 'slot', message: "Choose today's time slot." };
+      let p = evPeople(ev).find(x => lc(x.email) === lc(v.email)); const existed = !!p;
+      if (!p) { p = { id: rid('p'), eventId: ev.id, name: v.name.trim(), email: v.email.trim(), phone: '', code: '', answers: {}, created: new Date().toISOString() }; db.people.push(p); }
+      const mine = evShifts(ev).find(s => s.personId === p.id && s.day === t && s.slot === slot.id && live(s));
+      if (mine) mine.status = 'Confirmed'; else db.shifts.push({ id: rid('s'), eventId: ev.id, personId: p.id, day: t, slot: slot.id, status: 'Confirmed', checkIn: null, checkOut: null, hours: null, hoursEmailed: false, source: 'station', note: '' });
+      const code = ensureCode(ev, p); confirmedMail(ev, p, code, [label(t) + ' · ' + slot.label]); save();
+      const vw = stationView(ev, p); vw.existed = existed; vw.message = (existed ? 'They were already signed up, so today was added to their record. ' : 'Added ' + p.name + '. ') + 'Their code is ' + code + ' (also emailed).'; return vw;
+    }
     if (a === 'search') {
       const q = lc(b.query); if (!q) return { ok: true, results: [] };
       return { ok: true, results: evPeople(ev).filter(p => p.code && lc(p.name).includes(q) && evShifts(ev).some(s => s.personId === p.id && s.status === 'Confirmed')).slice(0, 8).map(p => {
@@ -249,7 +263,7 @@
       case 'orgSettings': {
         const st = Object.assign({}, ev.settings);
         const s = b.settings || {};
-        ['autoConfirm', 'signupOpen', 'stationAddShift', 'collectPhone'].forEach(k => { if (k in s) st[k] = !!s[k]; });
+        ['autoConfirm', 'signupOpen', 'stationAddShift', 'stationAddPeople', 'collectPhone'].forEach(k => { if (k in s) st[k] = !!s[k]; });
         if ('hoursLimit' in s) { const n = parseFloat(s.hoursLimit); st.hoursLimit = n > 0 && n <= 24 ? round2(n) : null; }
         let days = ev.days.slice(); (b.addDays || []).forEach(d => { if (/^\d{4}-\d{2}-\d{2}$/.test(d) && !days.includes(d)) days.push(d); });
         for (const d of (b.removeDays || [])) { if (shifts.some(x => live(x) && x.day === d)) return { ok: false, message: label(d) + " has volunteers on it, so it can't be removed." }; days = days.filter(x => x !== d); }
@@ -273,7 +287,8 @@
       const k = b.booking || {};
       if (!String(k.name || '').trim()) return { ok: false, field: 'name', message: 'Add your name.' };
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(k.email || '').trim())) return { ok: false, field: 'email', message: 'Add a valid email so we can reply.' };
-      db.requests.push(k); save(); return { ok: true };
+      for (const f of [['eventName', 'Give the event a name.'], ['dates', 'Add the event dates.'], ['slots', 'List the time slots you need.'], ['details', 'Tell us what we should know.']]) if (!String(k[f[0]] || '').trim()) return { ok: false, field: f[0], message: f[1] };
+      db.requests.push(k); save(); return { ok: true, price: '$3' };
     }
     if (a === 'createEvent') {
       const e = b.event || {};

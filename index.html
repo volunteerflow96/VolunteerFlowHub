@@ -100,6 +100,7 @@
 
     .multi { background: var(--surface); }
     .multi .lede { margin-top: 14px; }
+    .multiIn > * { min-width: 0; }
     .multiIn { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
     @media (max-width: 920px) { .multiIn { grid-template-columns: 1fr; } }
     .ticks { margin: 26px 0 0; padding: 0; list-style: none; }
@@ -154,6 +155,11 @@
     .done-msg { text-align: center; padding: 20px 6px; }
     .done-msg h3 { font-size: 26px; margin: 14px 0 8px; }
 
+    .priceTag { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; padding: 16px 18px; border-radius: 18px; background: var(--accent-soft); color: var(--accent-edge); font-weight: 600; }
+    .priceTag b { flex: none; font-size: 40px; font-weight: 800; letter-spacing: -.03em; color: var(--accent); line-height: 1; }
+    .fh { margin-top: 26px !important; padding-top: 18px; border-top: 1px solid var(--line); font-size: 19px; }
+    .stack > .fh:first-child { margin-top: 0 !important; padding-top: 0; border-top: 0; }
+    .optGroup { display: grid; gap: 10px; }
     .faq { max-width: 820px; }
     .faq details { margin-top: 12px; border-radius: 18px; background: var(--surface); box-shadow: var(--lift-1); }
     .faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; font-weight: 700; font-size: 18px; color: var(--navy); cursor: pointer; }
@@ -166,6 +172,25 @@
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
     footer a { color: #BFDBFE; }
 
+    @media (max-width: 920px) { .ledger { transform: none; } }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 42px; }
+      #demoTop { display: none; }
+      .scene { height: 420px; margin: 0 -10px; }
+      .rig { left: 50%; transform: scale(.78) !important; transform-origin: 50% 0; }
+      .strap::before { display: none; }
+      .strap { height: 90px; }
+      .tickets { top: 120px; }
+      .badge3d { top: 102px; }
+      .scene { margin-top: 24px; height: 360px; }
+      .fc1, .fc2 { display: none; }
+      .t1 { transform: translateZ(-90px) translateX(-92px) rotateZ(-12deg); }
+      .t3 { transform: translateZ(-90px) translateX(92px) rotateZ(12deg); }
+      .shadowFloor { width: 260px; margin-left: -130px; }
+      .way { padding: 24px 20px; }
+      .bookForm { padding: 20px 16px; }
+      .priceTag { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
     @media (prefers-reduced-motion: reduce) { .badge3d { animation: none; } .rig { transition: none; } }
   </style>
 </head>
@@ -302,7 +327,7 @@
           </div>
           <div class="way done">
             <h3>Have <span class="ownerName">Rutvik</span> build it</h3>
-            <p class="time">Tell us about your event, we'll reply by email</p>
+            <p class="time"><span class="priceInline">$3</span> per event. Tell us about it and we'll reply by email.</p>
             <ul>
               <li>Set up for you, including tricky schedules</li>
               <li>Help bringing in an existing Google Form or volunteer list</li>
@@ -319,7 +344,7 @@
       <div class="wrap bookIn">
         <div>
           <h2>Have <span class="ownerName">Rutvik</span> build your event</h2>
-          <p class="lede">Share the basics. You'll get a reply by email to plan the details.</p>
+          <p class="lede">Answer the same questions as the do-it-yourself setup, plus anything special. It's <span class="priceInline">$3</span> per event, and you'll get a reply by email before paying anything.</p>
           <ul class="bookPoints">
             <li>Good for big or unusual schedules, like rotating roles or many locations.</li>
             <li>Mention any form or spreadsheet you already use. It can usually be brought over.</li>
@@ -327,22 +352,51 @@
           </ul>
         </div>
         <div class="bookForm" id="bookForm">
+          <div class="priceTag"><b class="priceAmt">$3</b><span>per event, built for you. You pay after we've confirmed the details together.</span></div>
           <form id="booking" novalidate>
             <div class="stack">
+              <h3 class="fh">About you</h3>
               <div class="grid2">
-                <div><label class="label" for="bName">Your name</label><input class="field" id="bName" autocomplete="name" required></div>
-                <div><label class="label" for="bEmail">Email</label><input class="field" id="bEmail" type="email" autocomplete="email" required></div>
+                <div><label class="label" for="bName">Your name</label><input class="field" id="bName" autocomplete="name" maxlength="80"></div>
+                <div><label class="label" for="bEmail">Email</label><input class="field" id="bEmail" type="email" autocomplete="email" maxlength="200"></div>
               </div>
-              <div><label class="label" for="bOrg">Organization <small>optional</small></label><input class="field" id="bOrg" autocomplete="organization" placeholder="Club, school, nonprofit..."></div>
-              <div class="grid2">
-                <div><label class="label" for="bDates">Event dates</label><input class="field" id="bDates" placeholder="e.g. Dec 5 to 7, or Saturdays in March"></div>
-                <div><label class="label" for="bVols">About how many volunteers?</label><input class="field" id="bVols" inputmode="numeric" placeholder="e.g. 40"></div>
-              </div>
+              <div><label class="label" for="bOrg">Organization <small>optional</small></label><input class="field" id="bOrg" autocomplete="organization" maxlength="120" placeholder="Club, school, nonprofit..."></div>
+
+              <h3 class="fh">Your event</h3>
+              <div><label class="label" for="bEvent">Event name</label><input class="field" id="bEvent" maxlength="120" placeholder="e.g. Spring Food Drive"></div>
+              <div><label class="label" for="bLoc">Where is it? <small>optional</small></label><input class="field" id="bLoc" maxlength="160" placeholder="e.g. Riverside Community Center, 12 Oak St"></div>
+              <div><label class="label" for="bDesc">What will volunteers do? <small>optional</small></label><textarea class="field" id="bDesc" maxlength="600" placeholder="What to wear, what to bring, who to ask for"></textarea></div>
+
+              <h3 class="fh">When</h3>
               <label class="check"><input type="checkbox" id="bMulti"><span>The event runs over more than one day<small>Volunteers may come back on different days</small></span></label>
-              <div><label class="label" for="bDetails">What should we know?</label><textarea class="field" id="bDetails" placeholder="Time slots, roles, anything special"></textarea></div>
+              <div><label class="label" for="bDates">Event dates</label><input class="field" id="bDates" maxlength="400" placeholder="e.g. Dec 5 to 7, or every Saturday and Sunday in March"></div>
+              <div class="grid2">
+                <div><label class="label" for="bVols">About how many volunteers? <small>optional</small></label><input class="field" id="bVols" inputmode="numeric" maxlength="40" placeholder="e.g. 40"></div>
+                <div><label class="label" for="bTz">Time zone</label><select class="field" id="bTz"></select></div>
+              </div>
+
+              <h3 class="fh">Time slots</h3>
+              <div><label class="label" for="bSlots">Slots and spots <small>one per line</small></label><textarea class="field" id="bSlots" maxlength="800" placeholder="8 AM to 12 PM, 10 people&#10;12 PM to 4 PM, 10 people"></textarea><div class="hint">The same slots repeat on every day unless you say otherwise below.</div></div>
+
+              <h3 class="fh">Sign-up form</h3>
+              <label class="check"><input type="checkbox" id="bPhone"><span>Ask volunteers for a phone number<small>Name and email are always asked</small></span></label>
+              <div><label class="label" for="bQs">Other questions to ask <small>optional, one per line</small></label><textarea class="field" id="bQs" maxlength="800" placeholder="T-shirt size (required)&#10;Anything we should know?"></textarea></div>
+
+              <h3 class="fh">Rules</h3>
+              <div class="optGroup">
+                <label class="check"><input type="radio" name="bConfirm" value="review" checked><span>I review each sign-up first<small>You confirm people, then their code is emailed</small></span></label>
+                <label class="check"><input type="radio" name="bConfirm" value="auto"><span>Confirm sign-ups automatically<small>Codes are emailed as soon as people sign up</small></span></label>
+              </div>
+              <div><label class="label" for="bCap">Cap each shift at <small>optional, hours</small></label><input class="field" id="bCap" type="number" min="0.5" max="24" step="0.25" placeholder="No cap" style="max-width:200px"></div>
+              <label class="check"><input type="checkbox" id="bReturn" checked><span>Check-in desk can add today for returning volunteers</span></label>
+              <label class="check"><input type="checkbox" id="bWalk" checked><span>Check-in desk can add walk-in volunteers</span></label>
+
+              <h3 class="fh">What should we know?</h3>
+              <div><label class="label" for="bDetails">Anything else about your event</label><textarea class="field" id="bDetails" maxlength="2000" placeholder="Roles, different hours on some days, a form or spreadsheet you already use, deadlines"></textarea></div>
               <input class="honey" id="bWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
               <div id="bMsg"></div>
               <button class="btn btn-accent lg block" id="bSend" type="submit">Send request</button>
+              <p class="hint" style="text-align:center">No payment now. You'll get a reply by email first.</p>
             </div>
           </form>
         </div>
@@ -352,6 +406,7 @@
     <section class="band">
       <div class="wrap"><div class="faq">
         <h2>Questions</h2>
+        <details><summary>How much does it cost?</summary><p>Setting up your event yourself costs nothing. If you'd like <span class="ownerName">Rutvik</span> to build it for you, it's <span class="priceInline">$3</span> per event, paid after the details are agreed.</p></details>
         <details><summary>Do volunteers need an account or an app?</summary><p>No. They open your sign-up link, pick their days and slots, and get a check-in code by email. At the event they just say their code.</p></details>
         <details><summary>What happens when someone volunteers on more than one day?</summary><p>They keep one code. Each day is tracked as its own shift with its own check-in, check-out and hours, so coming back on a new day never changes the hours from an earlier day. If someone shows up on a day they didn't sign up for, the check-in station can add that day for them.</p></details>
         <details><summary>What information is stored?</summary><p>Names, emails, any questions you add, chosen slots, and check-in and check-out times. It's used only to run your event, and it can be deleted when you're done.</p></details>
@@ -396,17 +451,34 @@
         });
       }
 
-      // Booking request.
+      // Booking request: the same questions as the do-it-yourself wizard, plus what we should know.
+      const PRICE = VF.cfg.PRICE || '$3';
+      document.querySelectorAll('.priceAmt, .priceInline').forEach(function (n) { n.textContent = PRICE; });
+      const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+      let zones = [TZ]; try { if (Intl.supportedValuesOf) zones = Intl.supportedValuesOf('timeZone'); } catch (e) { /* old browser */ }
+      if (zones.indexOf(TZ) === -1) zones.unshift(TZ);
+      zones.forEach(function (z) { $('bTz').appendChild(VF.el('option', { value: z, text: z.replace(/_/g, ' '), selected: z === TZ })); });
       const form = $('booking');
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
         const btn = $('bSend'); const msg = $('bMsg');
         msg.textContent = '';
-        ['bName', 'bEmail'].forEach(function (id) { $(id).classList.remove('bad'); });
-        const booking = { name: $('bName').value, email: $('bEmail').value, org: $('bOrg').value, dates: $('bDates').value,
-          volunteers: $('bVols').value, multiDay: $('bMulti').checked, details: $('bDetails').value };
-        if (!booking.name.trim()) { $('bName').classList.add('bad'); $('bName').focus(); return; }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(booking.email.trim())) { $('bEmail').classList.add('bad'); $('bEmail').focus(); return; }
+        form.querySelectorAll('.bad').forEach(function (n) { n.classList.remove('bad'); });
+        const v = function (id) { return $(id).value.trim(); };
+        const auto = form.querySelector('input[name="bConfirm"]:checked').value === 'auto';
+        const booking = { name: v('bName'), email: v('bEmail'), org: v('bOrg'), eventName: v('bEvent'), location: v('bLoc'), description: v('bDesc'),
+          multiDay: $('bMulti').checked, dates: v('bDates'), volunteers: v('bVols'), tz: $('bTz').value, slots: v('bSlots'),
+          questions: ($('bPhone').checked ? 'Ask for phone number\n' : '') + v('bQs'),
+          rules: [auto ? 'Confirm automatically' : 'Review each sign-up', v('bCap') ? 'Cap ' + v('bCap') + ' hours per shift' : 'No hours cap',
+            'Desk adds returning volunteers: ' + ($('bReturn').checked ? 'yes' : 'no'), 'Desk adds walk-ins: ' + ($('bWalk').checked ? 'yes' : 'no')].join('; '),
+          details: v('bDetails') };
+        const need = [['bName', 'name', 'Add your name.'], ['bEmail', 'email', 'Add a valid email so we can reply.'], ['bEvent', 'eventName', 'Give the event a name.'],
+          ['bDates', 'dates', 'Add the event dates.'], ['bSlots', 'slots', 'List the time slots you need.'], ['bDetails', 'details', 'Tell us what we should know.']];
+        const fail = function (id, text) { $(id).classList.add('bad'); $(id).focus(); msg.appendChild(VF.el('div', { class: 'msg err' }, VF.el('span', { class: 't', text: text }))); };
+        for (let i = 0; i < need.length; i++) {
+          const n = need[i];
+          if (n[1] === 'email' ? !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(booking.email) : !booking[n[1]]) { fail(n[0], n[2]); return; }
+        }
         VF.setLoading(btn, true);
         let r;
         if (!VF.configured && !VF.demo) {
@@ -416,13 +488,19 @@
           r = await VF.api('bookRequest', { booking: booking, website: $('bWebsite').value });
         }
         VF.setLoading(btn, false);
-        if (!r.ok) { msg.appendChild(VF.el('div', { class: 'msg err' }, VF.el('span', { class: 't', text: r.message }))); return; }
+        if (!r.ok) {
+          const map = { name: 'bName', email: 'bEmail', eventName: 'bEvent', dates: 'bDates', slots: 'bSlots', details: 'bDetails' };
+          if (r.field && map[r.field]) fail(map[r.field], r.message); else msg.appendChild(VF.el('div', { class: 'msg err' }, VF.el('span', { class: 't', text: r.message })));
+          return;
+        }
+        const pay = VF.cfg.PAY_LINK;
         $('bookForm').textContent = '';
         $('bookForm').appendChild(VF.el('div', { class: 'done-msg' },
           VF.el('div', { class: 'gateIcon', style: 'background:linear-gradient(160deg,#10B981,#059669);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 6px 0 #064E3B,0 30px 40px -18px rgba(5,150,105,.6)', html: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg>' }),
           VF.el('h3', { text: 'Request sent' }),
-          VF.el('p', { class: 'muted', text: owner + ' will reply to ' + booking.email.trim() + '. Want to look around meanwhile?' }),
-          VF.el('p', { style: 'margin-top:18px' }, VF.el('a', { class: 'btn btn-quiet', href: '/organizer/?e=demo&demo=1', text: 'Open the live demo' }))));
+          VF.el('p', { class: 'muted', text: owner + ' will reply to ' + booking.email + ' to go over the details. The build is ' + PRICE + ', paid once your event is set.' }),
+          pay ? VF.el('p', { style: 'margin-top:18px' }, VF.el('a', { class: 'btn btn-accent', href: pay, target: '_blank', rel: 'noopener', text: 'Pay ' + PRICE + ' now' })) : null,
+          VF.el('p', { style: 'margin-top:14px' }, VF.el('a', { class: 'btn btn-quiet', href: '/organizer/?e=demo&demo=1', text: 'Open the live demo' }))));
       });
     })();
   </script>

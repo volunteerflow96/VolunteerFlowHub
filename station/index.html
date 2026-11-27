@@ -65,6 +65,16 @@
     #msg { margin-top: 16px; }
     #msg:empty { display: none; }
     .eventPick { max-width: 440px; margin: 0 auto; }
+    .sh > span:nth-child(2) { min-width: 0; }
+    @media (max-width: 480px) {
+      .stage { padding-left: 14px; padding-right: 14px; }
+      .sh { grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; }
+      .sh .cal { grid-row: span 2; }
+      .sh .pill { justify-self: start; white-space: normal; }
+      .bBody { padding: 18px 16px 18px; }
+      .bTop .cd { right: 14px; }
+      .actions .btn { min-height: 62px; font-size: 18px; }
+    }
   </style>
 </head>
 <body>
@@ -89,6 +99,7 @@
     let selected = ''; // shift id
     let code = '';
     let busy = false;
+    let info = null;   // what auth said: today's slots, whether walk-ins can be added
 
     const lockSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
     const tickSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg>';
@@ -131,7 +142,7 @@
         busy = true; pass = v; VF.setLoading(b, true);
         const r = await api('auth');
         busy = false; VF.setLoading(b, false);
-        if (r.ok) { try { sessionStorage.setItem('vf_st_' + eventId, pass); } catch (e) { /* ignore */ } setEvent(r.event); lookupScreen(); }
+        if (r.ok) { try { sessionStorage.setItem('vf_st_' + eventId, pass); } catch (e) { /* ignore */ } info = r; setEvent(r.event); lookupScreen(); }
         else { pass = ''; if (r.noEvent) return pickEvent(r.message); m.textContent = ''; m.appendChild(el('div', { class: 'msg err' }, el('span', { class: 't', text: r.message || 'Incorrect passcode.' }))); VF.shake(f); f.select(); }
       }
       b.addEventListener('click', unlock);
@@ -157,7 +168,9 @@
       s.appendChild(el('div', { class: 'center' }, el('h1', { text: 'Volunteer code' }), el('p', { class: 'lede', text: 'It\'s in their confirmation email. The same code works every day.' }),
         el('div', { class: 'stack' }, f, b),
         el('button', { class: 'linkBtn', id: 'forgotLink', type: 'button', style: 'margin-top:16px', text: 'Forgot the code? Search by name', onclick: function () { nameBox.hidden = !nameBox.hidden; if (!nameBox.hidden) nq.focus(); } }),
-        nameBox, el('div', { id: 'msg', role: 'status' })));
+        nameBox,
+        info && info.canAddPeople ? el('button', { class: 'btn btn-quiet block', id: 'walkInBtn', type: 'button', style: 'margin-top:18px', text: 'New volunteer? Add them here', onclick: walkInScreen }) : null,
+        el('div', { id: 'msg', role: 'status' })));
       async function go() {
         const c = f.value.trim(); if (!c || busy) return;
         busy = true; VF.setLoading(b, true); msgBox('');
@@ -188,6 +201,43 @@
         }, 280);
       });
       setTimeout(function () { f.focus(); }, 30);
+    }
+
+    /* ---------- a walk-in who never signed up ---------- */
+    function walkInScreen() {
+      const s = stage();
+      const nm = el('input', { class: 'field', id: 'wiName', autocomplete: 'off', maxlength: '100' });
+      const em = el('input', { class: 'field', id: 'wiEmail', type: 'email', autocomplete: 'off', maxlength: '200', inputmode: 'email' });
+      const sl = el('select', { class: 'field', id: 'wiSlot' }, el('option', { value: '', text: 'Choose today\'s slot...' }), (info.slots || []).map(function (x) { return el('option', { value: x.id, text: x.label }); }));
+      const go = el('button', { class: 'btn btn-go block lg', id: 'wiGo', type: 'button', text: 'Add and check in' });
+      const m = el('div', { id: 'msg', role: 'status' });
+      s.appendChild(el('div', { class: 'center', style: 'text-align:left' },
+        el('h1', { text: 'Add a volunteer', style: 'text-align:center' }),
+        el('p', { class: 'lede', style: 'text-align:center', text: 'For someone who didn\'t sign up. They\'re checked in for ' + info.todayLabel + ', and their code is emailed for next time.' }),
+        el('div', { class: 'stack' },
+          el('div', {}, el('label', { class: 'label', for: 'wiName', text: 'Their name' }), nm),
+          el('div', {}, el('label', { class: 'label', for: 'wiEmail', text: 'Their email' }), em, el('div', { class: 'hint', text: 'Their hours are emailed here after the organizer approves them.' })),
+          el('div', {}, el('label', { class: 'label', for: 'wiSlot', text: 'Today\'s time slot' }), sl), go),
+        m, el('button', { class: 'btn btn-quiet block', type: 'button', style: 'margin-top:14px', text: 'Back', onclick: lookupScreen })));
+      go.addEventListener('click', async function () {
+        if (busy) return;
+        m.textContent = '';
+        if (!nm.value.trim()) { VF.shake(nm); nm.focus(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { VF.shake(em); em.focus(); return; }
+        if (!sl.value) { VF.shake(sl); sl.focus(); return; }
+        busy = true; VF.setLoading(go, true);
+        const r = await api('addVolunteer', { volunteer: { name: nm.value, email: em.value }, slot: sl.value });
+        if (authFailed(r)) { busy = false; return; }
+        if (!r.ok) { busy = false; VF.setLoading(go, false); msgBox(r.message, 'err'); return; }
+        code = r.person.code;
+        const sh = r.shifts.find(function (x) { return x.day === r.today && x.slot === sl.value && !x.checkIn; });
+        let c = null;
+        if (sh) { selected = sh.id; c = await api('checkIn', { code: code, shiftId: sh.id }); }
+        busy = false;
+        if (c && c.ok) { show(c, 'in'); msgBox(r.message + ' They\'re checked in.', 'ok'); }
+        else { show(r, null, !!sh); msgBox(r.message + (c && c.message ? ' ' + c.message : ''), c ? 'err' : 'ok'); }
+      });
+      setTimeout(function () { nm.focus(); }, 30);
     }
 
     /* ---------- the volunteer ---------- */
@@ -297,7 +347,7 @@
       VF.api('event', { eventId: eventId }).then(function (r) {
         if (r.ok) setEvent({ id: eventId, name: r.event.name });
         else if (r.noEvent) { try { localStorage.removeItem('vf_station_event'); } catch (e) { /* ignore */ } return pickEvent(r.message); }
-        if (pass) api('auth').then(function (a) { if (a.ok) { setEvent(a.event); lookupScreen(); } else gate(a.auth === false ? a.message : ''); });
+        if (pass) api('auth').then(function (a) { if (a.ok) { info = a; setEvent(a.event); lookupScreen(); } else gate(a.auth === false ? a.message : ''); });
         else gate('');
       });
     }
