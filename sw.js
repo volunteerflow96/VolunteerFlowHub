@@ -6,7 +6,7 @@
  *   sign-ups and passcodes always go straight to the server.
  * Bump VERSION when you want every installed copy to drop its old files.
  */
-const VERSION = 'vf-2.3';
+const VERSION = 'vf-2.4';
 const SHELL = ['/', '/start/', '/e/', '/station/', '/organizer/', '/privacy/', '/offline.html',
   '/assets/vf.css', '/assets/vf.js', '/assets/demo.js', '/config.js',
   '/fonts/bricolage-grotesque-wght.woff2', '/fonts/ibm-plex-mono-600.woff2',
@@ -25,6 +25,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;                 // POSTs to the backend: leave alone
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;  // other sites (Apps Script, cdnjs): leave alone
+  if (url.pathname.indexOf('/media/') === 0) return; // videos stream straight from the server, never saved
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
     try {
