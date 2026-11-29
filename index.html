@@ -207,7 +207,7 @@
       <a href="#how">How it works</a>
       <a href="#multi">Multi-day</a>
       <a href="#features">Features</a>
-      <a href="#book">Book a build</a>
+      <a href="#book">Have us build it</a>
     </nav>
     <span class="spacer"></span>
     <button class="barBtn" type="button" data-install hidden>Install app</button>
@@ -223,7 +223,7 @@
           <p class="lede">Answer a few questions and get a sign-up page, a check-in station and an organizer dashboard for your event. One day or every weekend this season.</p>
           <div class="ctaRow">
             <a class="btn btn-accent lg" href="/start/">Create my event</a>
-            <a class="btn btn-ghost lg" href="#book"><span>Have <span class="ownerName">Rutvik</span> build it</span></a>
+            <a class="btn btn-ghost lg" href="#book">Have us build it</a>
           </div>
           <p style="margin-top:18px"><a class="demoLink" href="/organizer/?e=demo&amp;demo=1">Or try the live demo with sample volunteers</a></p>
           <ul class="proof">
@@ -332,7 +332,7 @@
             <a class="btn btn-accent lg" href="/start/">Create my event</a>
           </div>
           <div class="way done">
-            <h3>Have <span class="ownerName">Rutvik</span> build it</h3>
+            <h3>Have us build it</h3>
             <p class="time"><span class="priceInline">$3</span> per event. Tell us about it and we'll reply by email.</p>
             <ul>
               <li>Set up for you, including tricky schedules</li>
@@ -349,12 +349,12 @@
     <section class="band book" id="book">
       <div class="wrap bookIn">
         <div>
-          <h2>Have <span class="ownerName">Rutvik</span> build your event</h2>
+          <h2>Have our team build your event</h2>
           <p class="lede">Answer the same questions as the do-it-yourself setup, plus anything special. It's <span class="priceInline">$3</span> per event, and you'll get a reply by email before paying anything.</p>
           <ul class="bookPoints">
             <li>Good for big or unusual schedules, like rotating roles or many locations.</li>
             <li>Mention any form or spreadsheet you already use. It can usually be brought over.</li>
-            <li><span>Prefer email? <a id="mailLink" href="mailto:rutvikdeshpande11@gmail.com" style="color:#BFDBFE">Write directly</a>.</span></li>
+            <li><span>Prefer email? <a id="mailLink" href="mailto:volunteerflow96@gmail.com" style="color:#BFDBFE">Write directly</a>.</span></li>
           </ul>
         </div>
         <div class="bookForm" id="bookForm">
@@ -412,7 +412,7 @@
     <section class="band">
       <div class="wrap"><div class="faq">
         <h2>Questions</h2>
-        <details><summary>How much does it cost?</summary><p>Setting up your event yourself costs nothing. If you'd like <span class="ownerName">Rutvik</span> to build it for you, it's <span class="priceInline">$3</span> per event, paid after the details are agreed.</p></details>
+        <details><summary>How much does it cost?</summary><p>Setting up your event yourself costs nothing. If you'd like our team to build it for you, it's <span class="priceInline">$3</span> per event, paid after the details are agreed.</p></details>
         <details><summary>Can I install it like an app?</summary><p>Yes. Open the site on your phone or tablet and use "Install app", or in Safari tap Share, then "Add to Home Screen". The check-in station and organizer page can each be installed on their own, so the door tablet opens straight to check-in.</p></details>
         <details><summary>Do volunteers need an account or an app?</summary><p>No. They open your sign-up link, pick their days and slots, and get a check-in code by email. At the event they just say their code.</p></details>
         <details><summary>What happens when someone volunteers on more than one day?</summary><p>They keep one code. Each day is tracked as its own shift with its own check-in, check-out and hours, so coming back on a new day never changes the hours from an earlier day. If someone shows up on a day they didn't sign up for, the check-in station can add that day for them.</p></details>
@@ -425,8 +425,8 @@
 
   <footer>
     <div class="wrap">
-      <span>VolunteerFlow · <a href="/privacy/">Privacy</a> · <button class="linkBtn" type="button" data-install hidden style="color:#BFDBFE;padding:0;font-size:inherit">Install the app</button></span>
-      <span>Questions? <a id="footMail" href="mailto:rutvikdeshpande11@gmail.com">rutvikdeshpande11@gmail.com</a></span>
+      <span>VolunteerFlow by <span class="creatorName">RDlabs</span> · <a href="/privacy/">Privacy</a> · <button class="linkBtn" type="button" data-install hidden style="color:#BFDBFE;padding:0;font-size:inherit">Install the app</button></span>
+      <span>Questions? <a id="footMail" href="mailto:volunteerflow96@gmail.com">volunteerflow96@gmail.com</a></span>
     </div>
   </footer>
 
@@ -434,8 +434,7 @@
     (function () {
       const $ = VF.$;
       $('mark').outerHTML = VF.mark;
-      const owner = VF.cfg.OWNER_NAME || 'us';
-      document.querySelectorAll('.ownerName').forEach(function (n) { n.textContent = owner; });
+      document.querySelectorAll('.creatorName').forEach(function (n) { n.textContent = VF.cfg.CREATOR_NAME || 'RDlabs'; });
       if (VF.cfg.CONTACT_EMAIL) {
         ['mailLink', 'footMail'].forEach(function (id) { $(id).href = 'mailto:' + VF.cfg.CONTACT_EMAIL; });
         $('footMail').textContent = VF.cfg.CONTACT_EMAIL;
@@ -505,7 +504,7 @@
         $('bookForm').appendChild(VF.el('div', { class: 'done-msg' },
           VF.el('div', { class: 'gateIcon', style: 'background:linear-gradient(160deg,#10B981,#059669);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 6px 0 #064E3B,0 30px 40px -18px rgba(5,150,105,.6)', html: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg>' }),
           VF.el('h3', { text: 'Request sent' }),
-          VF.el('p', { class: 'muted', text: owner + ' will reply to ' + booking.email + ' to go over the details. The build is ' + PRICE + ', paid once your event is set.' }),
+          VF.el('p', { class: 'muted', text: 'Our team will reply to ' + booking.email + ' to go over the details. The build is ' + PRICE + ', paid once your event is set.' }),
           pay ? VF.el('p', { style: 'margin-top:18px' }, VF.el('a', { class: 'btn btn-accent', href: pay, target: '_blank', rel: 'noopener', text: 'Pay ' + PRICE + ' now' })) : null,
           VF.el('p', { style: 'margin-top:14px' }, VF.el('a', { class: 'btn btn-quiet', href: '/organizer/?e=demo&demo=1', text: 'Open the live demo' }))));
       });

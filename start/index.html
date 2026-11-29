@@ -115,7 +115,7 @@
   <header class="topbar">
     <a class="brand" href="/"><span id="mark"></span>VolunteerFlow</a>
     <span class="spacer"></span>
-    <a class="barBtn" href="/#book"><span>Have <span class="ownerName">us</span> build it</span></a>
+    <a class="barBtn" href="/#book">Have us build it</a>
   </header>
 
   <div class="layout">
@@ -127,7 +127,6 @@
   (function () {
     const $ = VF.$, el = VF.el;
     $('mark').outerHTML = VF.mark;
-    document.querySelectorAll('.ownerName').forEach(function (n) { n.textContent = VF.cfg.OWNER_NAME || 'us'; });
     if (VF.demo) { VF.demoBanner(); const s = document.createElement('script'); s.src = '/assets/demo.js'; document.head.appendChild(s); }
 
     const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
