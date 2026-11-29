@@ -253,6 +253,60 @@
       .bookForm { padding: 20px 16px; }
       .priceTag { flex-direction: column; align-items: flex-start; gap: 6px; }
     }
+
+    /* ---------- the interactive check-in tablet ---------- */
+    .heroMedia .scene { height: auto; margin: 0; perspective: none; }
+    .tblMount { display: flex; justify-content: center; }
+    .tbl { position: relative; width: 100%; max-width: 410px; }
+    .tbl-dev { position: relative; padding: 14px; border-radius: 38px; background: linear-gradient(160deg, #334155, #0F172A 70%);
+      box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 8px 0 #020617, 0 50px 80px -30px rgba(2,6,23,.75);
+      transform: perspective(1600px) rotateX(var(--trx, 4deg)) rotateY(var(--try, -8deg)); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+    .tbl.idle .tbl-dev { animation: tblSway 7s ease-in-out infinite; }
+    @keyframes tblSway { 0%, 100% { transform: perspective(1600px) rotateX(4deg) rotateY(-8deg); } 50% { transform: perspective(1600px) rotateX(3deg) rotateY(-4deg); } }
+    .tbl-scr { position: relative; overflow: hidden; border-radius: 26px; background: radial-gradient(120% 60% at 50% 0%, #E2E8F0, #F1F5F9 60%); color: #1E293B; text-align: left; }
+    .tbl-bar { display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 14px; background: #0F172A; color: #fff; }
+    .tbl-bar svg { width: 26px; height: 26px; flex: none; }
+    .tbl-bar b { display: block; font-size: 14.5px; line-height: 1.15; } .tbl-bar small { font-size: 11.5px; opacity: .7; }
+    .tbl-body { padding: 0 14px 16px; }
+    .tbl-lan { width: 26px; height: 22px; margin: 0 auto -8px; background: linear-gradient(90deg, #1D4ED8, #3B82F6 50%, #1D4ED8); position: relative; z-index: 2; border-radius: 0 0 4px 4px; }
+    .tbl-card { position: relative; margin-top: 10px; overflow: hidden; border-radius: 20px; background: #fff; box-shadow: 0 2px 0 #E2E8F0, 0 4px 0 #CBD5E1, 0 5px 0 #94A3B8, 0 26px 40px -22px rgba(15,23,42,.55); }
+    .tbl-top { position: relative; padding: 20px 16px 14px; background: linear-gradient(160deg, #1E293B, #0F172A); color: #fff; }
+    .tbl-top::before { content: ""; position: absolute; top: 8px; left: 50%; width: 44px; height: 9px; margin-left: -22px; border-radius: 5px; background: #0B1120; box-shadow: inset 0 2px 3px rgba(0,0,0,.6); }
+    .tbl-top .k { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: #BFDBFE; }
+    .tbl-top .k::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #60A5FA; box-shadow: 0 0 8px #60A5FA; }
+    .tbl-top .cd { position: absolute; right: 14px; top: 20px; padding: 3px 8px; border-radius: 8px; background: rgba(255,255,255,.12); font: 600 12.5px/1.3 var(--mono); letter-spacing: .1em; }
+    .tbl-in { padding: 14px 14px 14px; }
+    .tbl-nm { font-size: 30px; font-weight: 800; line-height: 1; letter-spacing: -.035em; color: var(--navy); }
+    .tbl-rows { display: grid; gap: 7px; margin-top: 12px; }
+    .tbl-r { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border: 2px solid transparent; border-radius: 14px; background: #F1F5F9; transition: border-color .2s, background-color .2s, box-shadow .2s; }
+    .tbl-r.sel { border-color: #2563EB; background: #F8FAFF; box-shadow: 0 0 0 3px #DBEAFE; }
+    .tbl-cal { width: 42px; overflow: hidden; border-radius: 10px; text-align: center; background: #fff; box-shadow: 0 3px 0 #CBD5E1; }
+    .tbl-cal small { display: block; padding: 1px 0; background: #0F172A; color: #fff; font-size: 9.5px; font-weight: 800; }
+    .tbl-r.sel .tbl-cal small { background: #2563EB; }
+    .tbl-cal b { display: block; padding: 1px 0 3px; font-size: 17px; font-weight: 800; color: #0F172A; line-height: 1.15; }
+    .tbl-sn { font-size: 14.5px; font-weight: 800; color: var(--navy); line-height: 1.15; }
+    .tbl-ss { font-size: 12px; font-weight: 600; color: #64748B; }
+    .tbl-r .pill { font-size: 11.5px; padding: 4px 9px; }
+    .tbl-stamp { position: absolute; right: 12px; top: 40px; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #059669; box-shadow: 0 3px 0 #064E3B, 0 10px 14px -6px rgba(5,150,105,.7); transform: scale(0) rotate(-20deg); transition: transform .4s cubic-bezier(.2,1.5,.4,1); }
+    .tbl-stamp.on { transform: none; } .tbl-stamp.out { background: #2563EB; box-shadow: 0 3px 0 #1E40AF, 0 10px 14px -6px rgba(37,99,235,.6); }
+    .tbl-stamp svg { width: 24px; height: 24px; }
+    .tbl-act { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .tbl-act .btn.tbl-off { --face: #E2E8F0; --edge: #CBD5E1; --txt: #94A3B8; box-shadow: 0 3px 0 var(--edge); cursor: default; }
+    .tbl-act .btn.tbl-off:hover { filter: none; }
+    .tbl-act .btn { min-height: 56px; font-size: 17px; border-radius: 16px; padding: 0 10px; }
+    .tbl-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; min-height: 24px; font-size: 13px; font-weight: 700; color: #065F46; }
+    .tbl-foot button { border: 0; background: none; padding: 2px 4px; color: var(--accent); font-weight: 800; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+    .tbl-float { position: absolute; left: -138px; top: 170px; padding: 12px 16px; border-radius: 16px; background: rgba(255,255,255,.97); color: var(--ink); box-shadow: 0 1px 0 #fff inset, 0 28px 44px -20px rgba(2,6,23,.7); transform: translateY(0); }
+    .tbl-float .k { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+    .tbl-float .v { font-size: 26px; font-weight: 800; letter-spacing: -.03em; color: var(--navy); line-height: 1.1; }
+    .tbl-float .v small { font-size: 13px; color: var(--accent); font-weight: 800; }
+    .tbl-shadow { position: absolute; left: 12%; right: 12%; bottom: -34px; height: 40px; border-radius: 50%; background: radial-gradient(closest-side, rgba(2,6,23,.5), transparent); filter: blur(6px); z-index: -1; }
+    .tblHint { margin-top: 36px; text-align: center; color: var(--ink-3); font-weight: 600; font-size: 15px; }
+    .tblHint b { color: var(--accent); }
+    @media (max-width: 1240px) and (min-width: 921px) { .tbl-float { display: none; } }
+    @media (max-width: 920px) { .tbl-float { left: auto; right: -6px; top: -30px; transform: none; } .tbl-dev, .tbl.idle .tbl-dev { transform: perspective(1600px) rotateX(3deg) rotateY(-5deg); animation: none; } }
+    @media (max-width: 480px) { .tbl-float { display: none; } .tbl-r { grid-template-columns: 42px minmax(0, 1fr); gap: 2px 10px; } .tbl-cal { grid-row: span 2; } .tbl-r .pill { grid-column: 2; justify-self: start; } .tbl-nm { font-size: 27px; } .tbl-act .btn { min-height: 52px; } }
+    @media (prefers-reduced-motion: reduce) { .tbl.idle .tbl-dev { animation: none; } .tbl-stamp { transition: none; } }
     @media (prefers-reduced-motion: reduce) { .badge3d { animation: none; } .rig { transition: none; } }
   </style>
 </head>
@@ -298,30 +352,7 @@
             <button class="vidBtn" id="hypeSound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="mute" d="M16 9l5 6M21 9l-5 6"/></svg><span>Sound on</span></button>
             <button class="vidBtn vidPause" id="hypePause" type="button" aria-label="Pause video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect class="pa" x="6" y="5" width="4" height="14" rx="1"/><rect class="pa" x="14" y="5" width="4" height="14" rx="1"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button>
           </figure>
-        <div class="scene" id="scene" aria-hidden="true" hidden>
-          <div class="rig" id="rig">
-            <div class="strap"></div>
-            <div class="tickets">
-              <div class="ticket t1"><div class="tkIn"><span class="tk">Day 1</span><b>Fri</b><div class="hrs">3.5 hrs logged</div></div></div>
-              <div class="ticket t3"><div class="tkIn"><span class="tk">Day 3</span><b>Sun</b><div class="hrs">Booked</div></div></div>
-            </div>
-            <div class="badge3d">
-              <div class="badgeFace">
-                <div class="badgeTop"><div class="kind">Volunteer, day 2 of 3</div>
-                  <div class="stampOk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></div>
-                </div>
-                <div class="badgeBody">
-                  <div class="nm">Ada Lovelace</div>
-                  <div class="sl">Saturday morning, 8 AM to noon</div>
-                  <div class="cd">V4821</div>
-                </div>
-              </div>
-            </div>
-            <div class="floatCard fc2"><div class="k">Checked in now</div><div class="v">14 <small>of 18</small></div><div class="bars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:92%"></i><i style="height:78%"></i></div></div>
-            <div class="floatCard fc1"><div class="k">Ada's hours this event</div><div class="v">7.5 <small>hours, 2 days</small></div></div>
-          </div>
-          <div class="shadowFloor"></div>
-        </div>
+        <div class="scene" id="scene" hidden><div class="tblMount" data-tablet="hero"></div></div>
         </div>
       </div>
     </section>
@@ -364,15 +395,7 @@
             <li><b>Add days later.</b> Extend the event by another weekend and returning volunteers can sign up again.</li>
           </ul>
         </div>
-        <div class="ledgerWrap" aria-label="Example: one volunteer's shifts across three days">
-          <div class="ledger">
-            <div class="lgHead"><span class="who">Marcus Chen</span><span class="code">V3307</span></div>
-            <div class="lgRow" style="--z:10"><div class="lgDay"><small>Sat</small><b>6</b></div><div><div class="slt">Afternoon</div><div class="tm">12:05 PM to 4:11 PM</div></div><span class="pill plain">4.1 h emailed</span></div>
-            <div class="lgRow" style="--z:24"><div class="lgDay"><small>Sun</small><b>7</b></div><div><div class="slt">Morning</div><div class="tm">7:58 AM to 12:02 PM</div></div><span class="pill green">4.07 h</span></div>
-            <div class="lgRow" style="--z:38"><div class="lgDay" style="background:var(--accent);box-shadow:0 3px 0 var(--accent-edge)"><small>Sat</small><b>13</b></div><div><div class="slt">Afternoon</div><div class="tm">Checked in at 12:01 PM</div></div><span class="pill blue">On shift</span></div>
-            <div class="lgTotal"><span>Total so far</span><b>8.17 hours</b></div>
-          </div>
-        </div>
+        <div class="ledgerWrap" aria-label="Try it: check a volunteer in on a new day"><div class="tblMount" data-tablet="multi"></div><p class="tblHint">Tap <b>Check in</b>, then <b>Check out</b>. Friday's hours never change.</p></div>
       </div>
     </section>
 
@@ -547,20 +570,62 @@
       $('howPlay').addEventListener('click', function () { how.controls = true; how.muted = false; how.currentTime = 0; hf.classList.add('playing'); how.play(); });
       how.addEventListener('ended', function () { hf.classList.remove('playing'); how.controls = false; });
 
-      // The video frame (or the 3D badge) leans toward the pointer.
-      const scene = $('scene'), rig = $('rig'), frame = $('hypeFrame');
+      // ---------- the interactive check-in tablet (a self-contained demo, no server) ----------
+      const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg>';
+      function mountTablet(host) {
+        let stage = 0; // 0 ready, 1 on shift, 2 done
+        host.innerHTML = '<div class="tbl idle"><div class="tbl-dev"><div class="tbl-scr">' +
+          '<div class="tbl-bar">' + VF.mark + '<div><b>Riverside Robotics Fest</b><small>VolunteerFlow station</small></div></div>' +
+          '<div class="tbl-body"><div class="tbl-lan"></div><div class="tbl-card"><div class="tbl-top"><div class="k">Volunteer, 3 shifts</div><span class="cd">V4821</span></div>' +
+          '<div class="tbl-stamp" data-r="stamp">' + TICK + '</div>' +
+          '<div class="tbl-in"><div class="tbl-nm">Ada Lovelace</div><div class="tbl-rows">' +
+            '<div class="tbl-r"><span class="tbl-cal"><small>Fri</small><b>12</b></span><span><div class="tbl-sn">Morning</div><div class="tbl-ss">Fri, Dec 12</div></span><span class="pill plain">3.5 hours, emailed</span></div>' +
+            '<div class="tbl-r sel" data-r="today"><span class="tbl-cal"><small>Sat</small><b>13</b></span><span><div class="tbl-sn">Morning</div><div class="tbl-ss">Today</div></span><span class="pill blue" data-r="pill">Today, not started</span></div>' +
+            '<div class="tbl-r"><span class="tbl-cal"><small>Sun</small><b>14</b></span><span><div class="tbl-sn">Afternoon</div><div class="tbl-ss">Sun, Dec 14</div></span><span class="pill">Coming up</span></div>' +
+          '</div></div></div>' +
+          '<div class="tbl-act"><button class="btn btn-go" type="button" data-r="in">Check in</button><button class="btn tbl-off" type="button" data-r="out" aria-disabled="true">Check out</button></div>' +
+          '<div class="tbl-foot" aria-live="polite"><span data-r="msg">Tap Check in to try it.</span><button type="button" data-r="again" hidden>Replay</button></div></div>' +
+          '</div></div><div class="tbl-float"><div class="k">Ada\'s hours this event</div><div class="v"><span data-r="tot">3.5</span> <small>hours</small></div></div><div class="tbl-shadow"></div></div>';
+        const q = function (n) { return host.querySelector('[data-r="' + n + '"]'); };
+        const inB = q('in'), outB = q('out'), pill = q('pill'), stamp = q('stamp'), msg = q('msg'), tot = q('tot'), again = q('again'), root = host.querySelector('.tbl');
+        function draw() {
+          inB.setAttribute('aria-disabled', String(stage !== 0)); outB.setAttribute('aria-disabled', String(stage !== 1)); inB.classList.toggle('tbl-off', stage !== 0); again.hidden = stage !== 2;
+          stamp.className = 'tbl-stamp' + (stage ? ' on' : '') + (stage === 2 ? ' out' : '');
+          pill.className = 'pill ' + (stage === 0 ? 'blue' : stage === 1 ? 'green' : 'plain');
+          pill.textContent = stage === 0 ? 'Today, not started' : stage === 1 ? 'On shift since 8:02 AM' : '3.25 hours, done';
+          tot.textContent = stage === 2 ? '6.75' : '3.5';
+          msg.textContent = stage === 0 ? 'Tap Check in to try it.' : stage === 1 ? 'Checked in: Ada Lovelace, Morning' : 'Friday\'s 3.5 hours stayed as they were.';
+          outB.className = 'btn' + (stage === 1 ? ' btn-stop' : ' tbl-off');
+        }
+        root.addEventListener('pointerenter', function () { root.classList.remove('idle'); root.dataset.over = '1'; });
+        root.addEventListener('pointerleave', function () { root.dataset.over = ''; });
+        root.addEventListener('pointerdown', function () { root.classList.remove('idle'); });
+        inB.addEventListener('click', function () { if (stage !== 0) return; stage = 1; root.classList.remove('idle'); draw(); });
+        outB.addEventListener('click', function () { if (stage === 0) { msg.textContent = 'Check in first, then check out.'; return; } if (stage === 1) { stage = 2; draw(); } });
+        again.addEventListener('click', function () { stage = 0; draw(); });
+        draw();
+      }
+      document.querySelectorAll('[data-tablet]').forEach(mountTablet);
+
+      // The video frame and the tablets lean toward the pointer.
+      const frame = $('hypeFrame');
       if (!still && window.matchMedia('(pointer: fine)').matches) {
         let raf = 0;
         window.addEventListener('pointermove', function (e) {
           cancelAnimationFrame(raf);
           raf = requestAnimationFrame(function () {
-            const r = scene.getBoundingClientRect();
-            const x = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
-            const y = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
-            rig.style.setProperty('--ry', (-14 + x * 26).toFixed(2) + 'deg');
-            rig.style.setProperty('--rx', (6 - y * 14).toFixed(2) + 'deg');
-            frame.style.setProperty('--vry', (-11 + x * 16).toFixed(2) + 'deg');
-            frame.style.setProperty('--vrx', (4 - y * 8).toFixed(2) + 'deg');
+            const fr = frame.getBoundingClientRect();
+            frame.style.setProperty('--vry', (-11 + (e.clientX - (fr.left + fr.width / 2)) / window.innerWidth * 16).toFixed(2) + 'deg');
+            frame.style.setProperty('--vrx', (4 - (e.clientY - (fr.top + fr.height / 2)) / window.innerHeight * 8).toFixed(2) + 'deg');
+            document.querySelectorAll('.tbl').forEach(function (t) {
+              if (t.dataset.over === '1') return; // hold still while someone is using it
+              t.classList.remove('idle');
+              const r = t.getBoundingClientRect();
+              const nx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2)));
+              const ny = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2)));
+              t.querySelector('.tbl-dev').style.setProperty('--try', (-8 + nx * 7).toFixed(2) + 'deg');
+              t.querySelector('.tbl-dev').style.setProperty('--trx', (4 - ny * 5).toFixed(2) + 'deg');
+            });
           });
         });
       }
