@@ -1,0 +1,17 @@
+{
+  "name": "VolunteerFlow Organizer",
+  "short_name": "VF Organizer",
+  "description": "Confirm volunteers, add days and approve hours.",
+  "id": "/organizer/",
+  "start_url": "/organizer/?source=app",
+  "scope": "/organizer/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F1F5F9",
+  "theme_color": "#0F172A",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

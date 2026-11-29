@@ -8,7 +8,12 @@
   <meta name="description" content="Create a volunteer sign-up page, a check-in station and an organizer dashboard in a few minutes. One-day or multi-day events, one code per volunteer, hours emailed after you approve them.">
   <meta property="og:title" content="VolunteerFlow">
   <meta property="og:description" content="Volunteer sign-up, check-in and hours for one-day and multi-day events.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232563EB'/%3E%3Cpath d='M9 15.5l4.6 4.6L23 10.7' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="/icons/favicon-32.png" type="image/png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="VolunteerFlow">
   <link rel="stylesheet" href="/assets/vf.css">
   <script src="/config.js"></script>
   <script src="/assets/vf.js"></script>
@@ -205,6 +210,7 @@
       <a href="#book">Book a build</a>
     </nav>
     <span class="spacer"></span>
+    <button class="barBtn" type="button" data-install hidden>Install app</button>
     <a class="barBtn" id="demoTop" href="/organizer/?e=demo&amp;demo=1">Live demo</a>
     <a class="btn btn-accent sm" href="/start/">Create my event</a>
   </header>
@@ -407,6 +413,7 @@
       <div class="wrap"><div class="faq">
         <h2>Questions</h2>
         <details><summary>How much does it cost?</summary><p>Setting up your event yourself costs nothing. If you'd like <span class="ownerName">Rutvik</span> to build it for you, it's <span class="priceInline">$3</span> per event, paid after the details are agreed.</p></details>
+        <details><summary>Can I install it like an app?</summary><p>Yes. Open the site on your phone or tablet and use "Install app", or in Safari tap Share, then "Add to Home Screen". The check-in station and organizer page can each be installed on their own, so the door tablet opens straight to check-in.</p></details>
         <details><summary>Do volunteers need an account or an app?</summary><p>No. They open your sign-up link, pick their days and slots, and get a check-in code by email. At the event they just say their code.</p></details>
         <details><summary>What happens when someone volunteers on more than one day?</summary><p>They keep one code. Each day is tracked as its own shift with its own check-in, check-out and hours, so coming back on a new day never changes the hours from an earlier day. If someone shows up on a day they didn't sign up for, the check-in station can add that day for them.</p></details>
         <details><summary>What information is stored?</summary><p>Names, emails, any questions you add, chosen slots, and check-in and check-out times. It's used only to run your event, and it can be deleted when you're done.</p></details>
@@ -418,7 +425,7 @@
 
   <footer>
     <div class="wrap">
-      <span>VolunteerFlow</span>
+      <span>VolunteerFlow · <a href="/privacy/">Privacy</a> · <button class="linkBtn" type="button" data-install hidden style="color:#BFDBFE;padding:0;font-size:inherit">Install the app</button></span>
       <span>Questions? <a id="footMail" href="mailto:rutvikdeshpande11@gmail.com">rutvikdeshpande11@gmail.com</a></span>
     </div>
   </footer>
