@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0F172A">
   <title>VolunteerFlow: volunteer sign-up, check-in and hours for your event</title>
-  <meta name="description" content="Create a volunteer sign-up page, a check-in station and an organizer dashboard in a few minutes. One-day or multi-day events, one code per volunteer, hours emailed after you approve them.">
+  <meta name="description" content="Free to build yourself. Create a volunteer sign-up page, a check-in station and an organizer dashboard in a few minutes. One-day or multi-day events, one code per volunteer, hours emailed after you approve them.">
   <meta property="og:title" content="VolunteerFlow">
   <meta property="og:description" content="Volunteer sign-up, check-in and hours for one-day and multi-day events.">
   <link rel="icon" href="/icons/favicon-32.png" type="image/png">
@@ -94,7 +94,8 @@
     .vidFrame video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 19px; background: #0B1120; object-fit: cover; }
     .vidFrame::after { content: ""; position: absolute; inset: 10px; border-radius: 19px; pointer-events: none; background: linear-gradient(155deg, rgba(255,255,255,.14), transparent 38%); }
     .hypeFrame { transform: rotateY(var(--vry, -11deg)) rotateX(var(--vrx, 4deg)); transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-    .heroMedia::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -46px; height: 50px; border-radius: 50%; background: radial-gradient(closest-side, rgba(2,6,23,.55), transparent); filter: blur(6px); z-index: -1; }
+    .heroMedia::after { display: none !important; }
+    .heroMedia::after-old { content: ""; position: absolute; left: 10%; right: 10%; bottom: -46px; height: 50px; border-radius: 50%; background: radial-gradient(closest-side, rgba(2,6,23,.55), transparent); filter: blur(6px); z-index: -1; }
     .vidBtn { position: absolute; z-index: 2; bottom: 22px; left: 22px; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 12px;
       background: rgba(15,23,42,.72); color: #fff; font-size: 14.5px; font-weight: 700; backdrop-filter: blur(6px); box-shadow: 0 1px 0 rgba(255,255,255,.14) inset; }
     .vidBtn:hover { background: rgba(15,23,42,.88); }
@@ -198,6 +199,21 @@
     .way.diy { background: var(--surface); box-shadow: var(--lift-3); }
     .way.done { background: linear-gradient(160deg, #1E293B, #0F172A); color: #CBD5E1; box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 40px 70px -28px rgba(15,23,42,.7); }
     .way.done h3 { color: #fff; }
+    .btnTag { display: inline-flex; align-items: center; margin-left: 4px; padding: 2px 10px; border-radius: 999px; background: rgba(255,255,255,.2); font-size: .72em; font-weight: 800; letter-spacing: .01em; }
+    .btn-ghost .btnTag { background: rgba(255,255,255,.12); color: #BFDBFE; }
+    .btnTag.free { background: #fff; color: var(--accent-edge); }
+    .priceStrip { margin-top: 16px; color: #CBD5E1; font-size: 16.5px; font-weight: 600; }
+    .priceStrip b { color: #fff; font-weight: 800; }
+    .priceStrip .freeWord { color: #6EE7B7; }
+    .priceStrip i { margin: 0 8px; color: #64748B; font-style: normal; }
+    @media (max-width: 600px) { .priceStrip i { display: none; } .priceStrip b { margin-left: 0; } .priceStrip { line-height: 1.7; } .btnTag { font-size: .7em; } }
+    .tierPrice { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .tierPrice b { font-size: clamp(38px, 5vw, 48px); font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--accent); }
+    .tierPrice > span { font-size: 15px; font-weight: 600; color: var(--ink-3); }
+    .way.diy .tierPrice b { color: var(--go); }
+    .way.done .tierPrice { border-bottom-color: rgba(255,255,255,.14); }
+    .way.done .tierPrice b { color: #fff; }
+    .way.done .tierPrice > span { color: #94A3B8; }
     .way h3 { font-size: clamp(24px, 3vw, 30px); letter-spacing: -.025em; }
     .way .time { margin-top: 8px; font-weight: 700; color: var(--accent); }
     .way.done .time { color: #93C5FD; }
@@ -253,6 +269,11 @@
       .bookForm { padding: 20px 16px; }
       .priceTag { flex-direction: column; align-items: flex-start; gap: 6px; }
     }
+
+    .vidDlg { width: min(960px, calc(100% - 24px)); max-width: none; padding: 10px; border-radius: 22px; background: #0F172A; overflow: visible; }
+    .vidDlg video { display: block; width: 100%; max-height: calc(100dvh - 80px); aspect-ratio: 16 / 9; border-radius: 14px; background: #000; }
+    .vidDlg::backdrop { background: rgba(2, 6, 23, .8); }
+    .vidClose { position: absolute; z-index: 2; top: -14px; right: -10px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; color: var(--navy); font-size: 26px; font-weight: 700; line-height: 1; box-shadow: 0 4px 0 var(--line-2), 0 12px 24px -8px rgba(2,6,23,.6); }
 
     /* ---------- the interactive check-in tablet ---------- */
     .heroMedia .scene { height: auto; margin: 0; perspective: none; }
@@ -333,10 +354,11 @@
           <h1>Volunteers, sorted. <span>From sign-up to signed hours.</span></h1>
           <p class="lede">Answer a few questions and get a sign-up page, a check-in station and an organizer dashboard for your event. One day or every weekend this season.</p>
           <div class="ctaRow">
-            <a class="btn btn-accent lg" href="/start/">Create my event</a>
-            <a class="btn btn-ghost lg" href="#book">Have us build it</a>
+            <a class="btn btn-accent lg" href="/start/">Create my event <span class="btnTag free">Free</span></a>
+            <a class="btn btn-ghost lg" href="#book">Have us build it <span class="btnTag"><span class="priceInline">$3</span></span></a>
           </div>
-          <p style="margin-top:18px"><a class="demoLink" href="/organizer/?e=demo&amp;demo=1">Or try the live demo with sample volunteers</a></p>
+          <p class="priceStrip"><b class="freeWord">Free</b> to build it yourself <i aria-hidden="true">&bull;</i> <b><span class="priceInline">$3</span></b> if you want us to set it up</p>
+          <p style="margin-top:14px"><a class="demoLink" href="/organizer/?e=demo&amp;demo=1">Or try the live demo with sample volunteers</a></p>
           <ul class="proof">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No accounts for volunteers</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>One code for every day</li>
@@ -344,16 +366,7 @@
           </ul>
         </div>
 
-        <div class="heroMedia" id="heroMedia">
-          <figure class="vidFrame hypeFrame" id="hypeFrame">
-            <video id="hypeVid" muted loop playsinline preload="auto" aria-label="15-second VolunteerFlow video: volunteers checking in at the door">
-              <source src="/media/door-rush.mp4" type="video/mp4">
-            </video>
-            <button class="vidBtn" id="hypeSound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="mute" d="M16 9l5 6M21 9l-5 6"/></svg><span>Sound on</span></button>
-            <button class="vidBtn vidPause" id="hypePause" type="button" aria-label="Pause video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect class="pa" x="6" y="5" width="4" height="14" rx="1"/><rect class="pa" x="14" y="5" width="4" height="14" rx="1"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button>
-          </figure>
-        <div class="scene" id="scene" hidden><div class="tblMount" data-tablet="hero"></div></div>
-        </div>
+        <div class="heroMedia" id="heroMedia"><div class="tblMount" data-tablet="hero"></div></div>
       </div>
     </section>
 
@@ -395,7 +408,15 @@
             <li><b>Add days later.</b> Extend the event by another weekend and returning volunteers can sign up again.</li>
           </ul>
         </div>
-        <div class="ledgerWrap" aria-label="Try it: check a volunteer in on a new day"><div class="tblMount" data-tablet="multi"></div><p class="tblHint">Tap <b>Check in</b>, then <b>Check out</b>. Friday's hours never change.</p></div>
+        <div class="ledgerWrap" aria-label="Example: one volunteer's shifts across three days">
+          <div class="ledger">
+            <div class="lgHead"><span class="who">Marcus Chen</span><span class="code">V3307</span></div>
+            <div class="lgRow" style="--z:10"><div class="lgDay"><small>Sat</small><b>6</b></div><div><div class="slt">Afternoon</div><div class="tm">12:05 PM to 4:11 PM</div></div><span class="pill plain">4.1 h emailed</span></div>
+            <div class="lgRow" style="--z:24"><div class="lgDay"><small>Sun</small><b>7</b></div><div><div class="slt">Morning</div><div class="tm">7:58 AM to 12:02 PM</div></div><span class="pill green">4.07 h</span></div>
+            <div class="lgRow" style="--z:38"><div class="lgDay" style="background:var(--accent);box-shadow:0 3px 0 var(--accent-edge)"><small>Sat</small><b>13</b></div><div><div class="slt">Afternoon</div><div class="tm">Checked in at 12:01 PM</div></div><span class="pill blue">On shift</span></div>
+            <div class="lgTotal"><span>Total so far</span><b>8.17 hours</b></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -421,6 +442,7 @@
         <div class="secHead"><h2>Two ways to get started</h2></div>
         <div class="ways">
           <div class="way diy">
+            <div class="tierPrice"><b>Free</b><span>no card, no catch</span></div>
             <h3>Do it yourself</h3>
             <p class="time">About 5 minutes, live right away</p>
             <ul>
@@ -432,8 +454,9 @@
             <a class="btn btn-accent lg" href="/start/">Create my event</a>
           </div>
           <div class="way done">
+            <div class="tierPrice"><b><span class="priceInline">$3</span></b><span>per event, paid after we agree the details</span></div>
             <h3>Have us build it</h3>
-            <p class="time"><span class="priceInline">$3</span> per event. Tell us about it and we'll reply by email.</p>
+            <p class="time">Tell us about your event and we'll reply by email.</p>
             <ul>
               <li>Set up for you, including tricky schedules</li>
               <li>Help bringing in an existing Google Form or volunteer list</li>
@@ -512,7 +535,7 @@
     <section class="band">
       <div class="wrap"><div class="faq">
         <h2>Questions</h2>
-        <details><summary>How much does it cost?</summary><p>Setting up your event yourself costs nothing. If you'd like our team to build it for you, it's <span class="priceInline">$3</span> per event, paid after the details are agreed.</p></details>
+        <details><summary>How much does it cost?</summary><p>Building your event yourself is free, with no limit on volunteers or days. If you'd like our team to build it for you instead, it's <span class="priceInline">$3</span> per event, paid after the details are agreed.</p></details>
         <details><summary>Can I install it like an app?</summary><p>Yes. Open the site on your phone or tablet and use "Install app", or in Safari tap Share, then "Add to Home Screen". The check-in station and organizer page can each be installed on their own, so the door tablet opens straight to check-in.</p></details>
         <details><summary>Do volunteers need an account or an app?</summary><p>No. They open your sign-up link, pick their days and slots, and get a check-in code by email. At the event they just say their code.</p></details>
         <details><summary>What happens when someone volunteers on more than one day?</summary><p>They keep one code. Each day is tracked as its own shift with its own check-in, check-out and hours, so coming back on a new day never changes the hours from an earlier day. If someone shows up on a day they didn't sign up for, the check-in station can add that day for them.</p></details>
@@ -525,10 +548,15 @@
 
   <footer>
     <div class="wrap">
-      <span>VolunteerFlow by <span class="creatorName">RDlabs</span> · <a href="/privacy/">Privacy</a> · <button class="linkBtn" type="button" data-install hidden style="color:#BFDBFE;padding:0;font-size:inherit">Install the app</button></span>
+      <span>VolunteerFlow by <span class="creatorName">RDlabs</span> · <a href="/privacy/">Privacy</a> · <button class="linkBtn" type="button" id="hypeBtn" hidden style="color:#BFDBFE;padding:0;font-size:inherit;font-weight:inherit">Hype video</button> · <button class="linkBtn" type="button" data-install hidden style="color:#BFDBFE;padding:0;font-size:inherit;font-weight:inherit">Install the app</button></span>
       <span>Questions? <a id="footMail" href="mailto:volunteerflow96@gmail.com">volunteerflow96@gmail.com</a></span>
     </div>
   </footer>
+
+  <dialog id="hypeDlg" class="vidDlg" aria-label="VolunteerFlow hype video">
+    <button class="vidClose" id="hypeClose" type="button" aria-label="Close video">&times;</button>
+    <video id="hypeVid" controls playsinline preload="none"><source src="/media/door-rush.mp4" type="video/mp4"></video>
+  </dialog>
 
   <script>
     (function () {
@@ -542,26 +570,14 @@
 
       const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Videos live in /media/. Until they're uploaded, each section keeps its old look.
-      const hype = $('hypeVid'), hm = $('heroMedia'), sceneEl = $('scene');
-      function noHype() { hm.classList.add('novid'); sceneEl.hidden = false; try { hype.pause(); } catch (e) { /* ignore */ } }
-      hype.querySelector('source').addEventListener('error', noHype);
-      hype.addEventListener('error', noHype);
-      if (!still) { const p = hype.play(); if (p && p.catch) p.catch(function () { /* autoplay blocked: tap to play */ $('hypePause').classList.add('paused'); }); }
-      else $('hypePause').classList.add('paused');
-      $('hypeSound').addEventListener('click', function () {
-        hype.muted = !hype.muted; this.setAttribute('aria-pressed', String(!hype.muted));
-        this.querySelector('span').textContent = hype.muted ? 'Sound on' : 'Sound off';
-        if (!hype.muted) { hype.currentTime = 0; hype.play(); $('hypePause').classList.remove('paused'); }
-      });
-      $('hypePause').addEventListener('click', function () {
-        if (hype.paused) { hype.play(); this.classList.remove('paused'); this.setAttribute('aria-label', 'Pause video'); }
-        else { hype.pause(); this.classList.add('paused'); this.setAttribute('aria-label', 'Play video'); }
-      });
-      // Don't keep playing (and using data) while it's scrolled away.
-      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
-        es.forEach(function (en) { if (!en.isIntersecting && !hype.paused) { hype.pause(); hype.dataset.auto = '1'; } else if (en.isIntersecting && hype.dataset.auto === '1') { hype.dataset.auto = ''; hype.play().catch(function () {}); } });
-      }, { threshold: 0.15 }).observe(hype);
+      // The Door Rush video lives in the footer: a "Hype video" link that opens it in a popup.
+      const hype = $('hypeVid'), hd = $('hypeDlg'), hb = $('hypeBtn');
+      fetch('/media/door-rush.mp4', { method: 'HEAD' }).then(function (r) { if (r.ok) hb.hidden = false; }).catch(function () { /* no video uploaded yet: the link stays hidden */ });
+      hb.addEventListener('click', function () { hd.showModal(); const p = hype.play(); if (p && p.catch) p.catch(function () { /* tap play */ }); });
+      function closeHype() { hype.pause(); hd.close(); }
+      $('hypeClose').addEventListener('click', closeHype);
+      hd.addEventListener('click', function (e) { if (e.target === hd) closeHype(); });
+      hd.addEventListener('close', function () { hype.pause(); });
 
       const how = $('howVid'), hf = $('howFrame');
       function noHow() { $('howGrid').classList.add('novid'); }
@@ -607,16 +623,12 @@
       }
       document.querySelectorAll('[data-tablet]').forEach(mountTablet);
 
-      // The video frame and the tablets lean toward the pointer.
-      const frame = $('hypeFrame');
+      // The tablets lean toward the pointer.
       if (!still && window.matchMedia('(pointer: fine)').matches) {
         let raf = 0;
         window.addEventListener('pointermove', function (e) {
           cancelAnimationFrame(raf);
           raf = requestAnimationFrame(function () {
-            const fr = frame.getBoundingClientRect();
-            frame.style.setProperty('--vry', (-11 + (e.clientX - (fr.left + fr.width / 2)) / window.innerWidth * 16).toFixed(2) + 'deg');
-            frame.style.setProperty('--vrx', (4 - (e.clientY - (fr.top + fr.height / 2)) / window.innerHeight * 8).toFixed(2) + 'deg');
             document.querySelectorAll('.tbl').forEach(function (t) {
               if (t.dataset.over === '1') return; // hold still while someone is using it
               t.classList.remove('idle');

@@ -6,7 +6,7 @@
  *   sign-ups and passcodes always go straight to the server.
  * Bump VERSION when you want every installed copy to drop its old files.
  */
-const VERSION = 'vf-2.5';
+const VERSION = 'vf-2.8';
 const SHELL = ['/', '/start/', '/e/', '/station/', '/organizer/', '/privacy/', '/offline.html',
   '/assets/vf.css', '/assets/vf.js', '/assets/demo.js', '/config.js',
   '/fonts/bricolage-grotesque-wght.woff2', '/fonts/ibm-plex-mono-600.woff2',
